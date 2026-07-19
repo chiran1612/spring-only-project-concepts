@@ -1,0 +1,12 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="alien1" class="com.example.concept.autowiring.Alien" autowire="byType">
+        <property name="age" value="11" />
+        <property name="comp" ref="lap1" />
+    </bean>
+
+    <bean id="lap1" class="com.example.concept.autowiring.Desktop" primary="true" lazy-init="true" />
+    <bean id="comp1" class="com.example.concept.autowiring.Laptop" />
+</beans>

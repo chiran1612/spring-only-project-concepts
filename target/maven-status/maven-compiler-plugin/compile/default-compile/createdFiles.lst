@@ -1,0 +1,8 @@
+com\example\concept\autowiring\Alien.class
+com\example\concept\autowiring\Laptop.class
+com\example\concept\setter_injection_constructor_scope_ref\Main.class
+com\example\concept\autowiring\Computer.class
+com\example\concept\autowiring\Main.class
+com\example\concept\autowiring\Desktop.class
+com\example\concept\setter_injection_constructor_scope_ref\Alien.class
+com\example\concept\setter_injection_constructor_scope_ref\Laptop.class
