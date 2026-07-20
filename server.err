@@ -1,0 +1,155 @@
+warning: unused variable: `page_id`
+  --> src\extraction\pdf_extractor.rs:13:24
+   |
+13 |         for (page_num, page_id) in doc.get_pages() {
+   |                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_page_id`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `data`
+  --> src\extraction\ocr.rs:68:30
+   |
+68 | fn try_pdf_to_image_fallback(data: &[u8]) -> Result<String, String> {
+   |                              ^^^^ help: if this is intentional, prefix it with an underscore: `_data`
+
+warning: variable does not need to be mutable
+  --> src\extraction\field_mapper.rs:81:13
+   |
+81 |         let mut field_confidence: HashMap<String, f32> = HashMap::new();
+   |             ----^^^^^^^^^^^^^^^^
+   |             |
+   |             help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `confidence`
+  --> src\extraction\field_mapper.rs:89:29
+   |
+89 |                         let confidence = self.calculate_field_confidence(&value, *pattern_type);
+   |                             ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_confidence`
+
+warning: unused variable: `ext`
+  --> src\extraction\mod.rs:30:13
+   |
+30 |         let ext = filename.rsplit('.').next().unwrap_or("").to_lowercase();
+   |             ^^^ help: if this is intentional, prefix it with an underscore: `_ext`
+
+warning: unused variable: `transaction_id`
+   --> src\aadhaar\mock.rs:150:32
+    |
+150 |     async fn lookup_pan(&self, transaction_id: &str, _auth_result: &AadhaarAuthResult) -> Result<PanInfo, String> {
+    |                                ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transaction_id`
+
+warning: fields `session_secret`, `rate_limit_per_minute`, and `log_level` are never read
+  --> src\config.rs:8:9
+   |
+ 4 | pub struct AppConfig {
+   |            --------- fields in this struct
+...
+ 8 |     pub session_secret: String,
+   |         ^^^^^^^^^^^^^^
+ 9 |     pub data_retention_minutes: u64,
+10 |     pub rate_limit_per_minute: u64,
+   |         ^^^^^^^^^^^^^^^^^^^^^
+...
+18 |     pub log_level: String,
+   |         ^^^^^^^^^
+   |
+   = note: `AppConfig` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `CardSide` is never constructed
+  --> src\models\mod.rs:69:12
+   |
+69 | pub struct CardSide {
+   |            ^^^^^^^^
+
+warning: enum `CardElement` is never used
+  --> src\models\mod.rs:74:10
+   |
+74 | pub enum CardElement {
+   |          ^^^^^^^^^^^
+
+warning: struct `AadhaarConsent` is never constructed
+   --> src\models\mod.rs:124:12
+    |
+124 | pub struct AadhaarConsent {
+    |            ^^^^^^^^^^^^^^
+
+warning: variants `FarmerIdHi` and `FatherName` are never constructed
+  --> src\extraction\field_mapper.rs:14:5
+   |
+10 | enum PatternType {
+   |      ----------- variants in this enum
+...
+14 |     FarmerIdHi,
+   |     ^^^^^^^^^^
+15 |     FatherName,
+   |     ^^^^^^^^^^
+   |
+   = note: `PatternType` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `name`, `is_available`, and `authenticate` are never used
+  --> src\aadhaar\mod.rs:11:8
+   |
+10 | pub trait AadhaarAuthProvider: Send + Sync {
+   |           ------------------- methods in this trait
+11 |     fn name(&self) -> &'static str;
+   |        ^^^^
+12 |     fn is_available(&self) -> bool;
+   |        ^^^^^^^^^^^^
+...
+15 |     async fn authenticate(&self, request: &AadhaarAuthRequest) -> Result<AadhaarAuthResult, String>;
+   |              ^^^^^^^^^^^^
+
+warning: methods `name` and `is_available` are never used
+  --> src\aadhaar\mod.rs:20:8
+   |
+19 | pub trait PanServiceProvider: Send + Sync {
+   |           ------------------ methods in this trait
+20 |     fn name(&self) -> &'static str;
+   |        ^^^^
+21 |     fn is_available(&self) -> bool;
+   |        ^^^^^^^^^^^^
+
+warning: fields `transaction_id` and `aadhaar_hash` are never read
+  --> src\aadhaar\mock.rs:15:5
+   |
+14 | struct MockOtpSession {
+   |        -------------- fields in this struct
+15 |     transaction_id: String,
+   |     ^^^^^^^^^^^^^^
+...
+20 |     aadhaar_hash: String,
+   |     ^^^^^^^^^^^^
+
+warning: function `mask_pan` is never used
+  --> src\security\mod.rs:16:8
+   |
+16 | pub fn mask_pan(pan: &str) -> String {
+   |        ^^^^^^^^
+
+warning: function `is_valid_pan` is never used
+  --> src\security\mod.rs:65:8
+   |
+65 | pub fn is_valid_pan(pan: &str) -> bool {
+   |        ^^^^^^^^^^^^
+
+warning: function `sanitize_filename` is never used
+  --> src\security\mod.rs:86:8
+   |
+86 | pub fn sanitize_filename(name: &str) -> String {
+   |        ^^^^^^^^^^^^^^^^^
+
+warning: function `format_aadhaar_display` is never used
+   --> src\security\mod.rs:113:8
+    |
+113 | pub fn format_aadhaar_display(aadhaar: &str) -> String {
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `farmer_card_app` (bin "farmer_card_app") generated 18 warnings (run `cargo fix --bin "farmer_card_app" -p farmer_card_app` to apply 6 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.45s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running `target\release\farmer_card_app.exe`
+error: process didn't exit successfully: `target\release\farmer_card_app.exe` (exit code: 0xffffffff)

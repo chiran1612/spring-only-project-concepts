@@ -1,8 +1,15 @@
 package com.example.concept.autowiring;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
+@Component
 public class Alien {
 	
 	private int age;
+	// @Autowired
+	// @Qualifier("laptop")
 	private Computer comp;
 	
 	public Alien() {
@@ -40,6 +47,8 @@ public class Alien {
 		return comp;
 	}
 	
+	@Autowired
+	@Qualifier("laptop")
 	public void setComp(Computer comp) {
 		this.comp = comp;
 	}

@@ -14,7 +14,7 @@ public class Alien {
         System.out.println("coding");
     }
 
-    Alien() {
+    public Alien() {
         System.out.println("Object created ALien");
         System.out.println(age);
         System.out.println(lap);
